@@ -1,0 +1,37 @@
+name: bench
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  floors:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate fixtures and measure the floors
+        run: python3 bench.py --out out | tee bench.txt
+      - name: Check the fixtures are byte-identical to the published ones
+        run: |
+          grep -q "notes=2000" bench.txt
+          grep -q "tree_sha256=115c30b330a369bacdef1132ea782f2fc26acad917da13acff43a2f532387086" bench.txt
+          grep -q "md5=2e6327023a0ad52ebbf5388ab369cff6" bench.txt
+          grep "^BENCH" bench.txt >> "$GITHUB_STEP_SUMMARY"
+
+  harness:
+    # The --app timing harness itself, run against TextEdit on one note, so the method is
+    # proven to work on a stock Mac. Valutorio is not on CI runners (App Store app).
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Time TextEdit opening a note with the same harness
+        run: python3 bench.py --out out --app TextEdit --file out/vault/Home.md --runs 3 | tee app.txt
+      - run: grep "^APP" app.txt >> "$GITHUB_STEP_SUMMARY"
