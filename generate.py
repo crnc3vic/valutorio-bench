@@ -33,7 +33,7 @@ SEED = 2000
 NOTES = 2000
 EXPECTED_VAULT_SHA256 = "115c30b330a369bacdef1132ea782f2fc26acad917da13acff43a2f532387086"
 HUGE_BYTES = 314_572_905
-HUGE_MD4 = "2e6327023a0ad52ebbf5388ab369cff6"
+HUGE_MD5 = "2e6327023a0ad52ebbf5388ab369cff6"
 
 WORDS = (
     "vault note link sync folder draft idea meeting project review plan budget sketch "

@@ -26,7 +26,7 @@ import time
 import generate
 
 LINK = re.compile(r"\[\[([^\]|#]+)")
-TAG = re.compile(r"(?:^\\s)#([a-z][\w/-]*)")
+TAG = re.compile(r"(?:^|\s)#([a-z][\w/-]*)")
 
 JXA = r"""
 function q(s) { return "'" + s.replace(/'/g, "'\\''") + "'"; }
