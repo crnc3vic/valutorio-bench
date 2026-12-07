@@ -73,10 +73,13 @@ Floors from `python3 bench.py`, so you can see where your machine sits:
 | Machine | vault_read_ms | vault_index_ms | huge_read_ms |
 |---|---:|---:|---:|
 | Dell OptiPlex, Debian 12, Python 3.11 (2026-12-07) | 36.4 | 195.1 | 44.4 |
+| GitHub `ubuntu-latest` runner, Python 3.12 ([run](https://github.com/crnc3vic/valutorio-bench/actions/runs/47823016641), 2026-12-07) | 22.2 | 148.1 | 19.8 |
+| GitHub `macos-latest` runner (Apple silicon), Python 3.12 (same run) | 39.7 | 185.7 | 64.6 |
 
 CI runs the same command on every push (Actions tab, `bench` workflow) on Ubuntu and macOS
-runners and writes the `BENCH` lines into the run summary. It also runs the `--app` harness
-against TextEdit on one note, so the timing method itself is tested on a stock Mac.
+runners and posts each `BENCH` line as an annotation on the run. It also runs the `--app` harness
+against TextEdit on one note, so the timing method itself is tested on a stock Mac. In that run
+TextEdit opened `Home.md` in 814, 160 and 149 ms (median 160 ms; the first run is slow).
 
 ## Send us your number
 
